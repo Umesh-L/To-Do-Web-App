@@ -1,0 +1,412 @@
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@200;300;400;500;600;800;900&display=swap");
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+:root {
+  --color-primary: linear-gradient(20deg, rgb(53, 3, 76) 30%, rgb(14, 12, 102)50%);
+  --color-secondary: #192c83;
+  --color-bg: linear-gradient(20deg, rgb(6, 2, 37) 10%, rgb(5, 71, 67)50%);
+  --color-text: #f0f6ff;     
+  --color-success: #38ada9;   
+  --color-error: #ff0000;
+  --color-warning: #f59e0b;
+  --color-info: #3b82f6;
+  --shadow-color: rgba(0, 255, 200, 0.4);
+  --glow-color: rgba(44, 161, 149, 0.6);
+}
+
+/* Keyframe Animations */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-50px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes pulse {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.05);
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -1000px 0;
+  }
+  100% {
+    background-position: 1000px 0;
+  }
+}
+
+@keyframes bounce {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes rotate {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: center;
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-size: clamp(14px, 1.2vw, 18px);
+  padding: clamp(12px, 2.5vw, 32px);
+  position: relative;
+  overflow-x: hidden;
+}
+
+body > * {
+  position: relative;
+  z-index: 1;
+}
+
+footer {
+  margin-bottom: 20px;
+  text-align: center;
+  font-size: 1.3rem;
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.author-text h1 {
+  color: var(--color-text);
+  font-style: oblique;
+  background: linear-gradient(45deg, #ffffff, #ffcc00, #ff6b9d, #c471ed, #ffffff);
+  background-size: 300% 300%;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: shimmerText 3s ease-in-out infinite;
+  text-shadow: 0 0 30px rgba(255, 255, 255, 0.5);
+  position: relative;
+}
+
+@keyframes shimmerText {
+  0%, 100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+.author-text p {
+  color: var(--color-text);
+  animation: fadeInOut 3s ease-in-out infinite;
+}
+
+@keyframes fadeInOut {
+  0%, 100% {
+    opacity: 0.7;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.container {
+  width: min(95%, 900px);
+  max-width: 100%;
+  background: var(--color-primary);
+  border-radius: 20px;
+  padding: clamp(16px, 3vw, 40px);
+  box-shadow: 0 0 30px rgba(0, 255, 200, 0.8);
+  min-height: 40vh;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Shimmer/Shade travel effect */
+.container::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: linear-gradient(
+    45deg,
+    transparent,
+    rgba(255, 255, 255, 0.1),
+    transparent
+  );
+  transform: rotate(45deg);
+  animation: shimmerEffect 3s infinite;
+}
+
+@keyframes shimmerEffect {
+  0% {
+    transform: translateX(-100%) translateY(-100%) rotate(45deg);
+  }
+  100% {
+    transform: translateX(100%) translateY(100%) rotate(45deg);
+  }
+}
+
+.container:hover {
+  box-shadow: 0 0 50px rgba(0, 255, 200, 0.8);
+}
+
+/* Smooth transitions */
+.container,
+.btn,
+input,
+table,
+.author-text {
+  transition: all 0.3s ease-in-out;
+}
+
+h1 {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+/* Avoid changing layout on hover; use transform for subtle effects */
+h1:hover {
+  transform: scale(1.02);
+}
+
+input {
+  width: 100%;
+  height: auto;
+  padding: 12px 14px;
+  font-size: clamp(14px, 1.1vw, 18px);
+  border-radius: 12px;
+  border: none;
+  margin-bottom: 12px;
+  background: rgba(255, 255, 255, 0.95);
+  transition: all 0.3s ease;
+}
+
+input:focus {
+  outline: none;
+  box-shadow: 0 0 15px rgba(0, 255, 200, 0.5);
+}
+
+input:hover {
+  box-shadow: 5px 5px rgb(44, 161, 149);
+  transition: 0.3s ease-in-out;
+}
+
+button {
+  padding: clamp(8px, 1.8vw, 16px) clamp(12px, 2.4vw, 28px);
+  font-size: clamp(12px, 1.1vw, 16px);
+  border-radius: 12px;
+  border: none;
+  cursor: pointer;
+  background: var(--color-secondary);
+  color: white;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Shimmer effect on buttons */
+button::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.3);
+  transform: translate(-50%, -50%);
+  transition: width 0.6s, height 0.6s;
+}
+
+button:hover::before {
+  width: 300px;
+  height: 300px;
+}
+
+button:hover {
+  background: #4a69bd;
+  color: white;
+  box-shadow: 4px 5px rgb(44, 161, 149);
+}
+
+.btn {
+  margin-top: 10px;
+  color: white;
+}
+
+.add-task-button {
+  background: var(--color-success);
+}
+
+.add-task-button:hover {
+  box-shadow: 4px 5px rgb(44, 161, 149);
+}
+
+/* Input section layout: make inputs and button behave responsively */
+.input-section {
+  display: flex;
+  gap: 0.75rem;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+}
+
+.input-section input,
+.input-section .schedule-date {
+  flex: 1 1 180px;
+  min-width: 140px;
+}
+
+.add-task-button {
+  flex: 0 0 auto;
+  padding-inline: clamp(10px, 2.2vw, 18px);
+}
+
+/* Alert message styles */
+.alert-message {
+  /* Reserve no space when empty; dynamically add space only when alert exists */
+  min-height: 0;
+  margin: 0;
+}
+
+.alert {
+  margin-top: 15px;
+  margin-bottom: 15px;
+  padding: 14px 18px;
+  border-radius: 10px;
+  font-size: 1rem;
+  text-align: center;
+  opacity: 0;
+  max-height: 0;
+  overflow: hidden;
+  transition: opacity 0.6s ease-in-out, max-height 0.6s ease-in-out;
+}
+
+.alert.success {
+  background: var(--color-success);
+  color: #fff;
+}
+
+.alert.error {
+  background: var(--color-error);
+  color: #fff;
+}
+
+.alert.show {
+  opacity: 1;
+  max-height: 200px;
+}
+
+.alert.hide {
+  opacity: 0;
+  max-height: 0;
+}
+
+/* Task list */
+ul {
+  list-style: none;
+  margin-top: 20px;
+}
+
+li {
+  background: #1e3799;
+  padding: clamp(10px, 1.6vw, 14px);
+  border-radius: 10px;
+  margin-bottom: 10px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: white;
+  font-size: clamp(13px, 1.1vw, 16px);
+  box-shadow: 5px 5px rgb(44, 161, 149);
+}
+
+li button {
+  background: var(--color-error);
+  padding: 8px 14px;
+  font-size: 0.9rem;
+  border-radius: 8px;
+}
+
+li button:hover {
+  background: #c23616;
+}
+
+/* Table styling */
+table {
+  transition: all 0.3s ease;
+}
+
+table:hover {
+  box-shadow: 4px 5px rgb(44, 161, 149);
+  border-radius: 10px;
+}
+
+/* Responsive tweaks for narrow viewports */
+@media (max-width: 640px) {
+  .container {
+    padding: clamp(12px, 4vw, 20px);
+    border-radius: 14px;
+  }
+
+  .author-text h1 {
+    font-size: clamp(18px, 3.6vw, 22px);
+  }
+
+  /* Make table scrollable horizontally on tiny screens */
+  .container {
+    overflow-x: auto;
+  }
+
+  table {
+    width: 100%;
+    table-layout: auto;
+  }
+}
+
+@media (max-width: 420px) {
+  input {
+    padding: 10px; /* slightly smaller inputs */
+  }
+
+  button,
+  .btn {
+    padding: 8px 10px;
+    font-size: 13px;
+  }
+}
